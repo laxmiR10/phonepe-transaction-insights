@@ -82,3 +82,20 @@ def get_table_info():
         except Exception:
             info[tbl] = 0
     return info
+
+
+def get_table_counts() -> dict:
+    """Return row counts for all PhonePe tables (alias for get_table_info)."""
+    tables = [
+        "aggregated_transaction", "aggregated_user", "aggregated_insurance",
+        "map_transaction", "map_user", "map_insurance",
+        "top_transaction", "top_user", "top_insurance",
+    ]
+    counts = {}
+    for tbl in tables:
+        try:
+            df = run_query(f"SELECT COUNT(*) AS cnt FROM {tbl}")
+            counts[tbl] = int(df["cnt"].iloc[0])
+        except Exception:
+            counts[tbl] = 0
+    return counts
